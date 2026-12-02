@@ -1,0 +1,458 @@
+
+> stockroom-wms@0.1.0 test
+> node --test tests/*.test.mjs
+
+Γ£ö 1. Core Business Rule: Product name determines expected alphabetical zone (2.0048ms)
+Γ£ö 2. Compact View Sorting: Alphabetical zones A-Z ascending, special zones at the end (15.1723ms)
+Γ£ö 3. Floor Plan View: Physical coordinates remain intact (0.5786ms)
+Γ£ö 4. Compliance Status: Correct Location, Zone Mismatch, Unassigned, Storage Compatibility Issue (0.5947ms)
+Γ£ö 5. Put-away recommendations: Prioritize matching alphabetical zone (3.7074ms)
+Γ£ö 6. Full Zone Handling: Marks expected zone as full and allows alternative with warning (0.4647ms)
+Γ£ö 7. Batch and Expiry Preservation during Put-away (28.1234ms)
+Γ£ö 8. Authoritative Backend Put-away Enforcement: Reject unconfirmed zone mismatch (3.8571ms)
+Γ£û 9. Rebuilt Database Verification: 5 warehouses, 130 alphabetical zones, 26 products (5.343ms)
+Γ£ö zero inbound and outbound maintains current utilisation and shows Not filling (2.3493ms)
+Γ£ö empty locations returns null percentages (No data) without dividing by zero (0.4409ms)
+Γ£ö Days to Full example: capacity 100, used 60, net 20 in 10 days = 20 days (0.3505ms)
+Γ£ö Days to Full shows Full when already at or over capacity (0.3944ms)
+Γ£ö outbound > used + inbound sets validation error (0.4516ms)
+Γ£ö band edges: 40, 75, 90, 100 (0.1863ms)
+Γ£ö prefillInboundFromPOs filters by expectedDate, excludes Draft/Closed/Cancelled, and separates overdue (1.3279ms)
+Render construction time for 500 orders (550 lines): 0.25 ms
+Γ£ö 1. Assignee rule: Operator can pick an unassigned order and becomes its assignee (58.7604ms)
+Γ£ö 2. Operator CANNOT pick an order assigned to another user (2.2785ms)
+Γ£ö 3. Day grouping uses browser LOCAL date YYYY-MM-DD and ORDER_DATE_FIELD (0.3998ms)
+Γ£ö 4. Location string formatting: Zone A ┬╖ Rack 3 ┬╖ Row 2 ┬╖ Col 4 (0.2236ms)
+Γ£ö 5. Short pick requires reason, releases unpicked reservations, and records short pick (3.8536ms)
+Γ£ö 6. Large Batch Simulation: Day 1 (200), Day 2 (300), Day 3 (500) orders (2059.3142ms)
+Γ£ö 7. User-requested Pick List Format: Product Pick List heading, date formatting, and table columns (1.3816ms)
+Γ£û 8. Addendum Ordering Rules: Alphabetical sort A-Z and tie-breaking (2.2176ms)
+Γ£ö Dashboard map uses named template values (1.446ms)
+Γ£ö FEFO with 2+ lots (daysToExpiry + 1), expired lot, and unverified lot (3.5128ms)
+Γ£ö expires today counts 1 day of consumption (daysToExpiry + 1) (0.3026ms)
+Γ£ö non-expiry products are excluded from expiry risk (0.2238ms)
+Γ£ö no order history returns No data for demand, cover days, and reorder (0.2908ms)
+Γ£ö open vs overdue PO quantity, warehouse scope, and discount uplift (0.3048ms)
+Γ£ö product pick distribution helper supports display totals when bin allocation is known (1.9925ms)
+Γ£ö decision order blocks first, reports missing data, and honors the 5 percent edge (0.3306ms)
+Γ£ö pick time requires both conversion scale and walking-speed assumption (0.1978ms)
+Γ£ö both products' pick shares follow the products through a swap (0.3099ms)
+Γ£ö Undo and Redo restore the complete staged layout state (0.2788ms)
+Γ£ö export rows use the same product, route, units, verdict and reason as the staged table (0.3909ms)
+Γ£ö travel benefit is No data when product stock spans bins without pick split history (1.4289ms)
+Γ£ö scenario partial moves preserve reserved stock and never mutate live records (5.7725ms)
+Γ£ö scenario blocks unavailable bins, over-capacity and lot mixing (1.1182ms)
+Γ£ö staged capacity is recalculated before accepting the next move (0.5146ms)
+Γ£ö swaps are atomic, capacity safe, and reject reserved stock (0.6625ms)
+Γ£ö history only counts explicitly picked line allocations and labels confidence low (2.9987ms)
+Γ£ö distance includes all racks and both selected map points (0.3475ms)
+Γ£ö classifies products by pick frequency with fast and medium shares (2.4493ms)
+Γ£ö computes rack-grid distance only to a matching, recorded pick face (1.6174ms)
+Γ£ö recommends capacity-safe moves toward the pick face and computes travel saved (17.4638ms)
+Γ£ö never moves into a blocked, undersized, reserved, or wrong-kind destination (0.7149ms)
+Γ£ö never exceeds the configured physical move limit (0.5154ms)
+Γ£ö reports missing distance data without inventing travel values (0.4474ms)
+Γ£ö uses an explicitly reported order-frequency assumption when pick history is absent (0.4081ms)
+Γ£ö simulation is read-only (1.6491ms)
+Γ£ö confirmed apply command relocates stock atomically and preserves quantity and reservations (16.1526ms)
+Γ£ö apply command rejects stale plans, reserved stock, and unauthorized roles (1.8532ms)
+Γ£ö no valid orders returns No data (not OK) (1.5813ms)
+Γ£ö missing pickers, shift hours, or pick rate returns No data (0.3744ms)
+Γ£ö pickers entered as 0 with demand > 0 returns No capacity (0.2344ms)
+Γ£ö overload (>100%) calculates backlog and pickers needed (0.2648ms)
+Γ£ö band edges: 85 and 100 (0.2109ms)
+Γ£ö growth %, cancelled/draft exclusion, warehouse scope, history window dates, and SKU forecast period (3.2031ms)
+Γ£ö Scenario 1: Multiple orders containing the same product aggregate correctly (50.9878ms)
+Γ£ö Scenario 2: Multi-product order is correctly split into respective SKU buckets (4.8076ms)
+Γ£ö Scenario 3: Different SKUs with similar names remain strictly separate (2.7766ms)
+Γ£ö Scenario 4: User-controlled Date sorting (Oldest first vs Newest first) (2.0003ms)
+Γ£ö Scenario 5: User-controlled Product sorting (AΓÇôZ vs ZΓÇôA) (0.3808ms)
+Γ£ö Scenario 6: User-controlled Combined sorting (Date-first vs Product-first) (0.3156ms)
+Γ£ö Scenario 7: Default selection of all eligible orders, and selecting a subset (3.7299ms)
+Γ£ö Scenario 8: Exclusion of cancelled and dispatched orders (3.2219ms)
+Γ£ö Scenario 9: Warehouse-specific picking and scoping (3.008ms)
+Γ£ö Scenario 10: Location, batch, and expiry traceability in consolidated view (1.8889ms)
+Γ£ö Scenario 11: Partial picking releases unpicked reservations and tracks short picks (2.156ms)
+Γ£ö Scenario 12: Order-wise packing separation and Ready to Pack validation (3.5991ms)
+Γ£ö Scenario 13: Duplicate pick prevention and invalid status transitions (3.6537ms)
+Γ£ö Scenario 14: Data integrity: Zero duplicate deductions across entire lifecycle (2.7049ms)
+Γ£ö complete flow: receiving to put-away to reservation, picking, packing and dispatch (52.3935ms)
+Γ£ö empty orders returns No data (1.7162ms)
+Γ£ö unit conversion: 100x100x100 cm = 1 m3 (0.7057ms)
+Γ£ö missing dimensions marked Unverified and excluded from packing (0.3456ms)
+Γ£ö weight-limited and volume-limited packing + unfit shipment (0.4729ms)
+Γ£ö no vehicles available marks shipments Unassigned (0.3154ms)
+Γ£ö date/city grouping and warehouse scope (0.3373ms)
+Γ£ö total cost, current baseline (No data when missing), vehicles per date, and consolidation threshold (1.204ms)
+Γ£ö button states: before Run, after Run, invalid input, after edit, after Reset (2.0341ms)
+Γ£ö Step 1: Different-staff rule - Receiving scanner cannot be verifier (19.6716ms)
+Γ£ö Step 1: Different-staff rule - Transfer requester cannot be approver (1.4683ms)
+Γ£ö Step 1: Staff name and timestamp recorded on every operation (order, pick, pack, dispatch, putaway, transfer) (30.2536ms)
+Γ£ö warehouse totals scope per warehouse and all warehouses (45.8283ms)
+Γ£ö dashboard warehouse grouping preserves hierarchy, special and legacy locations (4.0315ms)
+Γ£ö order product availability is scoped and uses shared available stock rules (1.316ms)
+Γ£ö new orders require warehouse, isolate FEFO, cancel releases stock, and legacy orders still ship (5.3351ms)
+Γ£ö receiving ΓåÆ put away ΓåÆ available: shortages and damaged units excluded (2.4554ms)
+Γ£ö multi-line receiving commits all valid lines in one transaction (0.9659ms)
+Γ£ö multi-line receiving rejects one invalid line without committing any line (0.7373ms)
+Γ£ö single-line receiving remains unchanged (2.4459ms)
+Γ£ö zero-quantity cleanup removes unreferenced lots and retains referenced lots (1.3992ms)
+Γ£ö location removal cleans zero-quantity lots but blocks active stock (1.1446ms)
+Γ£ö failed quality does not increase usable or physical ledger (0.673ms)
+Γ£ö full fulfillment deducts physical stock exactly once at dispatch (2.5068ms)
+Γ£ö short picks release unpicked reservations and require explanation (2.5172ms)
+Γ£ö zero picks release entire reservation (1.2913ms)
+Γ£ö over reservation and overselling rejected atomically (1.7887ms)
+Γ£ö expiry and receiving stock cannot be reserved; FEFO allocation (4.7032ms)
+Γ£ö expired lot quarantine moves exactly one lot and preserves reconciled totals (3.7432ms)
+Γ£ö cancellation releases picked reservations without changing physical stock (1.7838ms)
+Γ£ö wrong barcodes, wrong picker and out-of-order dispatch blocked (1.6997ms)
+Γ£ö capacity and put away barcode enforced (0.8997ms)
+Γ£ö second reviewer required; stock adjustment protects reservations (1.9012ms)
+Γ£ö cycle count and transfer preserve correct stock and warehouse locations (0.8385ms)
+Γ£ö replenishment only targets pick faces (0.7615ms)
+Γ£ö returns cannot exceed shipped stock; restock awaits put away (3.8ms)
+Γ£ö integration event deduplication and invalid imports preserve stock (5.337ms)
+Γ£ö fractional, negative and invalid dates rejected (1.1381ms)
+Γ£ö master updates protect occupied capacity and unique barcodes (1.0785ms)
+Γ£ö stock expiring between picking and dispatch cannot ship (1.891ms)
+Γ£ö cycle count cannot overwrite intervening stock movements (0.4302ms)
+Γ£ö multi-line order reserves only the selected warehouse and dispatches each line once (3.1833ms)
+Γ£ö personal shop order and shop transfer preserve in-transit stock (0.9342ms)
+Γ£ö receiving scan session increments known barcodes and confirms once (4.9353ms)
+Γ£û warehouse map validates receiving warehouse, blocked capacity and SKU assignments (2.4293ms)
+Γ£ö direct API put-away applies map rules to unassigned locations (1.2198ms)
+Γ£û placement evaluations match real put-away acceptance and rank highlights (1.5175ms)
+Γ£ö row and group removal protect historically referenced lots and allow empty rows (2.381ms)
+Γ£ö rack grids generate independent units and protect inventory and assignments on resize or removal (7.5034ms)
+Γ£ö warehouse layout saves scoped geometry and keeps stable sections and unit IDs after renames (3.3683ms)
+Γ£ö row putaway splits stock across compatible bins and protects occupied row and section capacity (3.9499ms)
+Γ£ö adding rack rows and columns preserves existing capacity, allocations, and deleted slots (1.6406ms)
+Γ£ö remove empty rack rows and columns without moving stock or recreating removed positions (2.8188ms)
+Γ£ö set the number of columns on an individually numbered rack row (2.6991ms)
+Γ£ö purchase orders support send, partial receipt, close and receipt linkage (2.1533ms)
+Γ£ö warehouse to store transfer enforces approval, pick, pack, transit and receipt (1.6874ms)
+Γ£ö warehouse transfer receipt rejects insufficient space and splits stock across compatible bins (0.9256ms)
+Γ£ö barcode reconciliation resolves production barcode, allows same-batch top-ups, and calculates accepted stock (1.799ms)
+Γ£ö receiving blocks different expiry in the same warehouse but allows another warehouse (1.1875ms)
+Γ£ö one receipt may have multiple split lots without causing a batch conflict (0.851ms)
+Γ£ö pending duplicate batches flag every row and unresolved lots match no warehouse (0.2713ms)
+Γ£ö failed reconciliation identifies its line and leaves state unchanged (0.7662ms)
+Γ£ö all Sample Dataset products can be registered for production receiving (0.5188ms)
+Γ£ö barcode reconciliation uses Unspecified without a supplier and preserves explicit, legacy, and PO suppliers (1.8203ms)
+Γ£û product defaults validate, remain optional, and scanner commits only valid drafts (1.2281ms)
+Γ£ö receiving scanner thresholds and warehouse-keyed drafts are safe (0.5243ms)
+Γ£û Receiving render has one scoped list and conditional tab structure (1.4367ms)
+Γ£û Receiving has automatic batches and preserves the legacy scan path (3.6352ms)
+Γ£ö automatic receiving batches reuse matching expiry and suffix different expiries in line order (3.1691ms)
+Γ£ö automatic batches are warehouse-scoped, explicit overrides remain validated, and local dates cross midnight correctly (1.8796ms)
+Γ£û receiving list row validation recalculates accepted and blocks invalid edits (1.482ms)
+Γ£ö capacity totals exclude quarantine capacity and report quarantine units separately (1.3839ms)
+Γä╣ tests 145
+Γä╣ suites 0
+Γä╣ pass 137
+Γä╣ fail 8
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 5453.184
+
+Γ£û failing tests:
+
+test at tests\alphabetical-zone-allocation.test.mjs:312:1
+Γ£û 9. Rebuilt Database Verification: 5 warehouses, 130 alphabetical zones, 26 products (5.343ms)
+  AssertionError [ERR_ASSERTION]: Warehouse PRIYANT1 must have all 26 alphabetical zones
+  
+  5 !== 26
+  
+      at TestContext.<anonymous> (file:///C:/Users/U10050/Desktop/Priyant/WMS/WORKFLOW_WMS/WMS/tests/alphabetical-zone-allocation.test.mjs:327:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 26,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\consolidated-picking.test.mjs:354:1
+Γ£û 8. Addendum Ordering Rules: Alphabetical sort A-Z and tie-breaking (2.2176ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'productName',
+      'customer',
+      'orderId',
+  -   'productName',
+      'itemNo'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/U10050/Desktop/Priyant/WMS/WORKFLOW_WMS/WMS/tests/consolidated-picking.test.mjs:355:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'productName', 'customer', 'orderId', 'itemNo' ],
+    expected: [ 'customer', 'orderId', 'productName', 'itemNo' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\wms.test.mjs:880:1
+Γ£û warehouse map validates receiving warehouse, blocked capacity and SKU assignments (2.4293ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /blocked/. Input:
+  
+  'Error: Zone Exception: Expected Zone W for "Wireless Headphones" does not exist in warehouse WH-NORTH. Authorized alternative confirmation required.'
+  
+      at TestContext.<anonymous> (file:///C:/Users/U10050/Desktop/Priyant/WMS/WORKFLOW_WMS/WMS/tests/wms.test.mjs:899:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Zone Exception: Expected Zone W for "Wireless Headphones" does not exist in warehouse WH-NORTH. Authorized alternative confirmation required.
+        at execute (file:///C:/Users/U10050/Desktop/Priyant/WMS/WORKFLOW_WMS/WMS/lib/wms.ts:1535:23)
+        at run (file:///C:/Users/U10050/Desktop/Priyant/WMS/WORKFLOW_WMS/WMS/tests/wms.test.mjs:22:10)
+        at file:///C:/Users/U10050/Desktop/Priyant/WMS/WORKFLOW_WMS/WMS/tests/wms.test.mjs:899:23
+        at getActual (node:assert:580:5)
+        at strict.throws (node:assert:728:24)
+        at TestContext.<anonymous> (file:///C:/Users/U10050/Desktop/Priyant/WMS/WORKFLOW_WMS/WMS/tests/wms.test.mjs:899:10)
+        at Test.runInAsyncScope (node:async_hooks:226:14)
+        at Test.run (node:internal/test_runner/test:1402:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+        at Test.postRun (node:internal/test_runner/test:1542:19),
+    expected: /blocked/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\wms.test.mjs:938:1
+Γ£û placement evaluations match real put-away acceptance and rank highlights (1.5175ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'compatible'
+  - 'best'
+  
+      at TestContext.<anonymous> (file:///C:/Users/U10050/Desktop/Priyant/WMS/WORKFLOW_WMS/WMS/tests/wms.test.mjs:954:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'compatible',
+    expected: 'best',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\wms.test.mjs:1322:1
+Γ£û product defaults validate, remain optional, and scanner commits only valid drafts (1.2281ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/U10050/Desktop/Priyant/WMS/WORKFLOW_WMS/WMS/tests/wms.test.mjs:1336:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /future/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\wms.test.mjs:1382:1
+Γ£û Receiving render has one scoped list and conditional tab structure (1.4367ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/U10050/Desktop/Priyant/WMS/WORKFLOW_WMS/WMS/tests/wms.test.mjs:1386:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\wms.test.mjs:1395:1
+Γ£û Receiving has automatic batches and preserves the legacy scan path (3.6352ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /line\.batch \|\| "Auto"/. Input:
+  
+  'else if (active === "Receiving")\n' +
+    '    content = (\n' +
+    '      <div className="receiving-page">\n' +
+    '        <section className="receiving-summary-strip" aria-label="Receiving summary">\n' +
+    '          <div><span>Open receipts</span><strong>{scopedReceipts.length}</strong><small>Recorded in the selected scope</small></div>\n' +
+    '          <div><span>Awaiting putaway</span><strong>{awaitingPutaway.reduce((sum, lot) => sum + lot.qty, 0)}</strong><small>Units still at receiving</small></div>\n' +
+    '          <div><span>Exceptions</span><strong>{scopedReceipts.filter((receipt) => receipt.received < receipt.expected || receipt.status === "Quality hold" || receipt.damaged > 0).length}</strong><small>Review before closing receipt</small></div>\n' +
+    '        </section>\n' +
+    '        {!receivingStarted && !reconcilePending.length && !reconcileBarcode && (\n' +
+    '          <>\n' +
+    '            <section className="receiving-start-card">\n' +
+    '              <div className="receiving-start-heading">\n' +
+    '                <div><span className="receiving-overline">NEW RECEIPT</span><h3>Shipment details</h3><p>Choose where the stock is arriving and identify the delivery.</p></div>\n' +
+    '                <div className="receiving-start-side"><span className="receiving-receipt-icon"><ClipboardCheck size={20} /></span><div className="receiving-flow-steps" aria-label="Receiving steps"><span className="active"><b>1</b><small>Setup</small></span><i /><span><b>2</b><small>Add items</small></span><i /><span><b>3</b><small>Confirm</small></span></div></div>\n' +
+    '              </div>\n' +
+    '              <div className="receiving-session-fields">\n' +
+    '                <label className="receiving-field"><span>Receiving warehouse <b>*</b></span><select aria-label="Receiving warehouse" value={reconcileWarehouse} onChange={(event) => setReconcileWarehouse(event.target.value)}><option value="">Select warehouse</option>{s.warehouses.map((warehouse) => <option key={warehouse.id} value={warehouse.id}>{warehouse.name}</option>)}</select><small>Stock is first recorded in this warehouseΓÇÖs receiving area.</small></label>\n' +
+    '                <label className="receiving-field"><span>Supplier <em>(optional)</em></span><select aria-label="Receiving supplier" value={reconcileSupplier} onChange={(event) => setReconcileSupplier(event.target.value)}><option value="">Select supplier</option>{s.suppliers.map((supplier) => <option key={supplier.id} value={supplier.id}>{supplier.name} ┬╖ {supplier.id}</option>)}</select><small>Choose a supplier when the delivery can be matched to a vendor.</small></label>\n' +
+    '                <label className="receiving-field"><span>Match purchase order <em>(optional)</em></span><select aria-label="Match purchase order" value={reconcilePurchaseOrder} onChange={(event) => { const id = event.target.value; const purchaseOrder = s.purchaseOrders.find((item) => item.id === id); setReconcilePurchaseOrder(id); setReconcilePoChecked([]); if (purchaseOrder) { setReconcileSupplier(purchaseOrder.supplier); if (purchaseOrder.warehouse) setReconcileWarehouse(purchaseOrder.warehouse); if (purchaseOrder.invoiceReference) setReconcileReference(purchaseOrder.invoiceReference); } }}><option value="">No purchase order match</option>{s.purchaseOrders.filter((purchaseOrder) => ["Sent", "Partially received"].includes(purchaseOrder.status || "")).map((purchaseOrder) => { const poLines = purchaseOrder.lines?.length ? purchaseOrder.lines : [{ product: purchaseOrder.product, qty: purchaseOrder.qty, receivedQty: purchaseOrder.receivedQty || 0 }]; const remaining = poLines.reduce((sum, line) => sum + line.qty - (line.receivedQty || 0), 0); return <option key={purchaseOrder.id} value={purchaseOrder.id}>{purchaseOrder.id} ┬╖ {poLines.length} item{poLines.length === 1 ? "" : "s"} ┬╖ {remaining} remaining</option>; })}</select><small>Matched lines are checked against the vendor, SKU, warehouse, and remaining quantity.</small></label>\n' +
+    '                <label className="receiving-field"><span>Invoice / delivery note <em>(optional)</em></span><input aria-label="Invoice or delivery note reference" value={reconcileReference} onChange={(event) => setReconcileReference(event.target.value)} placeholder="Example: INV-2026-0148" maxLength={100} /><small>Used to trace this receipt in the stock ledger.</small></label>\n' +
+    '              </div>\n' +
+    '              <div className="receiving-assignee">\n' +
+    '                <span className="receiving-assignee-icon"><Users size={17} /></span>\n' +
+    '                <span><small>RECEIVING STAFF</small><strong>{user.name}</strong><em>{user.role} ┬╖ actions are recorded under this staff member</em></span>\n' +
+    '                <label className="receiving-field receiving-staff-control"><span>Assigned receiving staff</span><select aria-label="Receiving staff" value={user.id} disabled={busy} onChange={(event) => void selectReceivingStaff(event.target.value)}>{s.users.filter((staff) => staff.active).map((staff) => <option key={staff.id} value={staff.id}>{staff.name} ┬╖ {staff.role}</option>)}</select></label>\n' +
+    '              </div>\n' +
+    '              <div className="receiving-business-rules" role="note">\n' +
+    '                <strong>Receiving controls</strong>\n' +
+    '                <span>Warehouse is required. Supplier and document reference can be added later, but every item must pass quantity, batch, and expiry checks before stock is posted.</span>\n' +
+    '              </div>\n' +
+    '              <div className="receiving-start-footer">\n' +
+    '                <p>Start a controlled receiving session to scan or add products manually. Stock remains unavailable for allocation until putaway.</p>\n' +
+    '                <button type="button" className="primary-button receiving-start-button" disabled={!reconcileWarehouse} aria-label="Start receiving shipment" onClick={() => { setReceivingStarted(true); setReceivingMode("scan"); setReconcileError(""); }}><ClipboardCheck size={16} /> Start receiving <ArrowRight size={15} /></button>\n' +
+    '              </div>\n' +
+    '            </section>\n' +
+    '\n' +
+    '            <Panel title="Recent receipts" description="Latest shipments received into the selected warehouse">\n' +
+    '              {(() => {\n' +
+    '                const recentReceipts = s.receipts.filter((receipt) => !reconcileWarehouse || recordWarehouse(s, receipt) === reconcileWarehouse).slice(0, 4);\n' +
+    '                return recentReceipts.length ? <div className="receiving-history">{recentReceipts.map((receipt) => <div className="receiving-history-row" key={receipt.id}><span className="receiving-history-icon"><ClipboardList size={15} /></span><span><strong>{receipt.grn || receipt.id}</strong><small>{s.products.find((product) => product.id === receipt.product)?.name || receipt.product} ┬╖ {receipt.received} received</small></span><Badge>{receipt.status}</Badge></div>)}</div> : <p className="receiving-history-empty">No receipts recorded here yet. Start a shipment to create the first receipt.</p>;\n' +
+    '              })()}\n' +
+    '            </Panel>\n' +
+    '          </>\n' +
+    '        )}\n' +
+    '\n' +
+    '        {(receivingStarted || reconcilePending.length > 0 || Boolean(reconcileBarcode)) && (\n' +
+    '          <>\n' +
+    '            <section className="receiving-session-bar">\n' +
+    '              <div className="receiving-session-main"><span className="receiving-receipt-icon"><ClipboardList size={19} /></span><div><span className="receiving-overline">RECEIVING SESSION</span><strong>{reconcilePurchaseOrder || reconcileReference.trim() || "Unreferenced shipment"}</strong><small>{s.warehouses.find((warehouse) => warehouse.id === reconcileWarehouse)?.name || "Choose a warehouse"}{reconcileSupplier ? ` ┬╖ ${s.suppliers.find((supplier) => supplier.id === reconcileSupplier)?.name || reconcileSupplier}` : " ┬╖ Supplier not selected"}{reconcilePurchaseOrder ? " ┬╖ matched purchase order" : ""}</small></div></div>\n' +
+    '              <div className="receiving-session-meta"><div className="receiving-flow-steps compact" aria-label="Receiving steps"><span className="done"><b>1</b><small>Setup</small></span><i /><span className="active"><b>2</b><small>Add items</small></span><i /><span><b>3</b><small>Confirm</small></span></div><span><Users size={14} /> {user.name} ┬╖ {user.role}</span><button type="button" className="secondary-button" disabled={Boolean(reconcilePending.length)} onClick={() => { setReceivingStarted(false); setReconcileBarcode(""); }}>Edit shipment details</button></div>\n' +
+    '            </section>\n' +
+    '\n' +
+    '            {draftNotice && <p className="receiving-default-banner">{draftNotice}</p>}\n' +
+    '            {defaultDateCount > 0 && <p className="receiving-default-banner">{defaultDateCount} item{defaultDateCount === 1 ? " uses" : "s use"} suggested dates. Review them before confirming.</p>}\n' +
+    '            <div className="receiving-workspace-grid">\n' +
+    '              <Panel title="Add items to shipment" description="Scan a barcode or find a product. Repeated scans become separate receipt lines that you can review before posting." className="receiving-capture-panel">\n' +
+    '                <div className="receiving-mode-switch" role="tablist" aria-label="Add items method"><button type="button" className={receivingMode === "scan" ? "active" : ""} onClick={() => setReceivingMode("scan")} role="tab" aria-selected={receivingMode === "scan"}><Search size={15} /> Scan barcode</button><button type="button" className={receivingMode === "manual" ? "active" : ""} onClick={() => setReceivingMode("manual")} role="tab" aria-selected={receivingMode === "manual"}><Package size={15} /> Find product</button><button type="button" className="receiving-mute" aria-label={soundMuted ? "Enable scan sounds" : "Mute scan sounds"} title={soundMuted ? "Enable scan sounds" : "Mute scan sounds"} onClick={() => setSoundMuted(!soundMuted)}>{soundMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}</button></div>\n' +
+    '                {receivingMode === "scan" ? (\n' +
+    '                  <div className="receiving-scan-workspace">\n' +
+    '                    <label className="receiving-scan-target"><span className="receiving-scan-symbol"><Search size={19} /></span><span><strong>Scan product barcode</strong><small>Point the scanner at a barcode. The item appears below.</small></span><input aria-label="Barcode s'... 13250 more characters
+  
+      at TestContext.<anonymous> (file:///C:/Users/U10050/Desktop/Priyant/WMS/WORKFLOW_WMS/WMS/tests/wms.test.mjs:1402:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'else if (active === "Receiving")\n    content = (\n      <div className="receiving-page">\n        <section className="receiving-summary-strip" aria-label="Receiving summary">\n          <div><span>Open receipts</span><strong>{scopedReceipts.length}</strong><small>Recorded in the selected scope</small></div>\n          <div><span>Awaiting putaway</span><strong>{awaitingPutaway.reduce((sum, lot) => sum + lot.qty, 0)}</strong><small>Units still at receiving</small></div>\n          <div><span>Exceptions</span><strong>{scopedReceipts.filter((receipt) => receipt.received < receipt.expected || receipt.status === "Quality hold" || receipt.damaged > 0).length}</strong><small>Review before closing receipt</small></div>\n        </section>\n        {!receivingStarted && !reconcilePending.length && !reconcileBarcode && (\n          <>\n            <section className="receiving-start-card">\n              <div className="receiving-start-heading">\n                <div><span className="receiving-overline">NEW RECEIPT</span><h3>Shipment details</h3><p>Choose where the stock is arriving and identify the delivery.</p></div>\n                <div className="receiving-start-side"><span className="receiving-receipt-icon"><ClipboardCheck size={20} /></span><div className="receiving-flow-steps" aria-label="Receiving steps"><span className="active"><b>1</b><small>Setup</small></span><i /><span><b>2</b><small>Add items</small></span><i /><span><b>3</b><small>Confirm</small></span></div></div>\n              </div>\n              <div className="receiving-session-fields">\n                <label className="receiving-field"><span>Receiving warehouse <b>*</b></span><select aria-label="Receiving warehouse" value={reconcileWarehouse} onChange={(event) => setReconcileWarehouse(event.target.value)}><option value="">Select warehouse</option>{s.warehouses.map((warehouse) => <option key={warehouse.id} value={warehouse.id}>{warehouse.name}</option>)}</select><small>Stock is first recorded in this warehouseΓÇÖs receiving area.</small></label>\n                <label className="receiving-field"><span>Supplier <em>(optional)</em></span><select aria-label="Receiving supplier" value={reconcileSupplier} onChange={(event) => setReconcileSupplier(event.target.value)}><option value="">Select supplier</option>{s.suppliers.map((supplier) => <option key={supplier.id} value={supplier.id}>{supplier.name} ┬╖ {supplier.id}</option>)}</select><small>Choose a supplier when the delivery can be matched to a vendor.</small></label>\n                <label className="receiving-field"><span>Match purchase order <em>(optional)</em></span><select aria-label="Match purchase order" value={reconcilePurchaseOrder} onChange={(event) => { const id = event.target.value; const purchaseOrder = s.purchaseOrders.find((item) => item.id === id); setReconcilePurchaseOrder(id); setReconcilePoChecked([]); if (purchaseOrder) { setReconcileSupplier(purchaseOrder.supplier); if (purchaseOrder.warehouse) setReconcileWarehouse(purchaseOrder.warehouse); if (purchaseOrder.invoiceReference) setReconcileReference(purchaseOrder.invoiceReference); } }}><option value="">No purchase order match</option>{s.purchaseOrders.filter((purchaseOrder) => ["Sent", "Partially received"].includes(purchaseOrder.status || "")).map((purchaseOrder) => { const poLines = purchaseOrder.lines?.length ? purchaseOrder.lines : [{ product: purchaseOrder.product, qty: purchaseOrder.qty, receivedQty: purchaseOrder.receivedQty || 0 }]; const remaining = poLines.reduce((sum, line) => sum + line.qty - (line.receivedQty || 0), 0); return <option key={purchaseOrder.id} value={purchaseOrder.id}>{purchaseOrder.id} ┬╖ {poLines.length} item{poLines.length === 1 ? "" : "s"} ┬╖ {remaining} remaining</option>; })}</select><small>Matched lines are checked against the vendor, SKU, warehouse, and remaining quantity.</small></label>\n                <label className="receiving-field"><span>Invoice / delivery note <em>(optional)</em></span><input aria-label="Invoice or delivery note reference" value={reconcileReference} onChange={(event) => setReconcileReference(event.target.value)} placeholder="Example: INV-2026-0148" maxLength={100} /><small>Used to trace this receipt in the stock ledger.</small></label>\n              </div>\n              <div className="receiving-assignee">\n                <span className="receiving-assignee-icon"><Users size={17} /></span>\n                <span><small>RECEIVING STAFF</small><strong>{user.name}</strong><em>{user.role} ┬╖ actions are recorded under this staff member</em></span>\n                <label className="receiving-field receiving-staff-control"><span>Assigned receiving staff</span><select aria-label="Receiving staff" value={user.id} disabled={busy} onChange={(event) => void selectReceivingStaff(event.target.value)}>{s.users.filter((staff) => staff.active).map((staff) => <option key={staff.id} value={staff.id}>{staff.name} ┬╖ {staff.role}</option>)}</select></label>\n              </div>\n              <div className="receiving-business-rules" role="note">\n                <strong>Receiving controls</strong>\n                <span>Warehouse is required. Supplier and document reference can be added later, but every item must pass quantity, batch, and expiry checks before stock is posted.</span>\n              </div>\n              <div className="receiving-start-footer">\n                <p>Start a controlled receiving session to scan or add products manually. Stock remains unavailable for allocation until putaway.</p>\n                <button type="button" className="primary-button receiving-start-button" disabled={!reconcileWarehouse} aria-label="Start receiving shipment" onClick={() => { setReceivingStarted(true); setReceivingMode("scan"); setReconcileError(""); }}><ClipboardCheck size={16} /> Start receiving <ArrowRight size={15} /></button>\n              </div>\n            </section>\n\n            <Panel title="Recent receipts" description="Latest shipments received into the selected warehouse">\n              {(() => {\n                const recentReceipts = s.receipts.filter((receipt) => !reconcileWarehouse || recordWarehouse(s, receipt) === reconcileWarehouse).slice(0, 4);\n                return recentReceipts.length ? <div className="receiving-history">{recentReceipts.map((receipt) => <div className="receiving-history-row" key={receipt.id}><span className="receiving-history-icon"><ClipboardList size={15} /></span><span><strong>{receipt.grn || receipt.id}</strong><small>{s.products.find((product) => product.id === receipt.product)?.name || receipt.product} ┬╖ {receipt.received} received</small></span><Badge>{receipt.status}</Badge></div>)}</div> : <p className="receiving-history-empty">No receipts recorded here yet. Start a shipment to create the first receipt.</p>;\n              })()}\n            </Panel>\n          </>\n        )}\n\n        {(receivingStarted || reconcilePending.length > 0 || Boolean(reconcileBarcode)) && (\n          <>\n            <section className="receiving-session-bar">\n              <div className="receiving-session-main"><span className="receiving-receipt-icon"><ClipboardList size={19} /></span><div><span className="receiving-overline">RECEIVING SESSION</span><strong>{reconcilePurchaseOrder || reconcileReference.trim() || "Unreferenced shipment"}</strong><small>{s.warehouses.find((warehouse) => warehouse.id === reconcileWarehouse)?.name || "Choose a warehouse"}{reconcileSupplier ? ` ┬╖ ${s.suppliers.find((supplier) => supplier.id === reconcileSupplier)?.name || reconcileSupplier}` : " ┬╖ Supplier not selected"}{reconcilePurchaseOrder ? " ┬╖ matched purchase order" : ""}</small></div></div>\n              <div className="receiving-session-meta"><div className="receiving-flow-steps compact" aria-label="Receiving steps"><span className="done"><b>1</b><small>Setup</small></span><i /><span className="active"><b>2</b><small>Add items</small></span><i /><span><b>3</b><small>Confirm</small></span></div><span><Users size={14} /> {user.name} ┬╖ {user.role}</span><button type="button" className="secondary-button" disabled={Boolean(reconcilePending.length)} onClick={() => { setReceivingStarted(false); setReconcileBarcode(""); }}>Edit shipment details</button></div>\n            </section>\n\n            {draftNotice && <p className="receiving-default-banner">{draftNotice}</p>}\n            {defaultDateCount > 0 && <p className="receiving-default-banner">{defaultDateCount} item{defaultDateCount === 1 ? " uses" : "s use"} suggested dates. Review them before confirming.</p>}\n            <div className="receiving-workspace-grid">\n              <Panel title="Add items to shipment" description="Scan a barcode or find a product. Repeated scans become separate receipt lines that you can review before posting." className="receiving-capture-panel">\n                <div className="receiving-mode-switch" role="tablist" aria-label="Add items method"><button type="button" className={receivingMode === "scan" ? "active" : ""} onClick={() => setReceivingMode("scan")} role="tab" aria-selected={receivingMode === "scan"}><Search size={15} /> Scan barcode</button><button type="button" className={receivingMode === "manual" ? "active" : ""} onClick={() => setReceivingMode("manual")} role="tab" aria-selected={receivingMode === "manual"}><Package size={15} /> Find product</button><button type="button" className="receiving-mute" aria-label={soundMuted ? "Enable scan sounds" : "Mute scan sounds"} title={soundMuted ? "Enable scan sounds" : "Mute scan sounds"} onClick={() => setSoundMuted(!soundMuted)}>{soundMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}</button></div>\n                {receivingMode === "scan" ? (\n                  <div className="receiving-scan-workspace">\n                    <label className="receiving-scan-target"><span className="receiving-scan-symbol"><Search size={19} /></span><span><strong>Scan product barcode</strong><small>Point the scanner at a barcode. The item appears below.</small></span><input aria-label="Barcode s'... 13250 more characters,
+    expected: /line\.batch \|\| "Auto"/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\wms.test.mjs:1436:1
+Γ£û receiving list row validation recalculates accepted and blocks invalid edits (1.482ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Pending received/. Input:
+  
+  'else if (active === "Receiving")\n' +
+    '    content = (\n' +
+    '      <div className="receiving-page">\n' +
+    '        <section className="receiving-summary-strip" aria-label="Receiving summary">\n' +
+    '          <div><span>Open receipts</span><strong>{scopedReceipts.length}</strong><small>Recorded in the selected scope</small></div>\n' +
+    '          <div><span>Awaiting putaway</span><strong>{awaitingPutaway.reduce((sum, lot) => sum + lot.qty, 0)}</strong><small>Units still at receiving</small></div>\n' +
+    '          <div><span>Exceptions</span><strong>{scopedReceipts.filter((receipt) => receipt.received < receipt.expected || receipt.status === "Quality hold" || receipt.damaged > 0).length}</strong><small>Review before closing receipt</small></div>\n' +
+    '        </section>\n' +
+    '        {!receivingStarted && !reconcilePending.length && !reconcileBarcode && (\n' +
+    '          <>\n' +
+    '            <section className="receiving-start-card">\n' +
+    '              <div className="receiving-start-heading">\n' +
+    '                <div><span className="receiving-overline">NEW RECEIPT</span><h3>Shipment details</h3><p>Choose where the stock is arriving and identify the delivery.</p></div>\n' +
+    '                <div className="receiving-start-side"><span className="receiving-receipt-icon"><ClipboardCheck size={20} /></span><div className="receiving-flow-steps" aria-label="Receiving steps"><span className="active"><b>1</b><small>Setup</small></span><i /><span><b>2</b><small>Add items</small></span><i /><span><b>3</b><small>Confirm</small></span></div></div>\n' +
+    '              </div>\n' +
+    '              <div className="receiving-session-fields">\n' +
+    '                <label className="receiving-field"><span>Receiving warehouse <b>*</b></span><select aria-label="Receiving warehouse" value={reconcileWarehouse} onChange={(event) => setReconcileWarehouse(event.target.value)}><option value="">Select warehouse</option>{s.warehouses.map((warehouse) => <option key={warehouse.id} value={warehouse.id}>{warehouse.name}</option>)}</select><small>Stock is first recorded in this warehouseΓÇÖs receiving area.</small></label>\n' +
+    '                <label className="receiving-field"><span>Supplier <em>(optional)</em></span><select aria-label="Receiving supplier" value={reconcileSupplier} onChange={(event) => setReconcileSupplier(event.target.value)}><option value="">Select supplier</option>{s.suppliers.map((supplier) => <option key={supplier.id} value={supplier.id}>{supplier.name} ┬╖ {supplier.id}</option>)}</select><small>Choose a supplier when the delivery can be matched to a vendor.</small></label>\n' +
+    '                <label className="receiving-field"><span>Match purchase order <em>(optional)</em></span><select aria-label="Match purchase order" value={reconcilePurchaseOrder} onChange={(event) => { const id = event.target.value; const purchaseOrder = s.purchaseOrders.find((item) => item.id === id); setReconcilePurchaseOrder(id); setReconcilePoChecked([]); if (purchaseOrder) { setReconcileSupplier(purchaseOrder.supplier); if (purchaseOrder.warehouse) setReconcileWarehouse(purchaseOrder.warehouse); if (purchaseOrder.invoiceReference) setReconcileReference(purchaseOrder.invoiceReference); } }}><option value="">No purchase order match</option>{s.purchaseOrders.filter((purchaseOrder) => ["Sent", "Partially received"].includes(purchaseOrder.status || "")).map((purchaseOrder) => { const poLines = purchaseOrder.lines?.length ? purchaseOrder.lines : [{ product: purchaseOrder.product, qty: purchaseOrder.qty, receivedQty: purchaseOrder.receivedQty || 0 }]; const remaining = poLines.reduce((sum, line) => sum + line.qty - (line.receivedQty || 0), 0); return <option key={purchaseOrder.id} value={purchaseOrder.id}>{purchaseOrder.id} ┬╖ {poLines.length} item{poLines.length === 1 ? "" : "s"} ┬╖ {remaining} remaining</option>; })}</select><small>Matched lines are checked against the vendor, SKU, warehouse, and remaining quantity.</small></label>\n' +
+    '                <label className="receiving-field"><span>Invoice / delivery note <em>(optional)</em></span><input aria-label="Invoice or delivery note reference" value={reconcileReference} onChange={(event) => setReconcileReference(event.target.value)} placeholder="Example: INV-2026-0148" maxLength={100} /><small>Used to trace this receipt in the stock ledger.</small></label>\n' +
+    '              </div>\n' +
+    '              <div className="receiving-assignee">\n' +
+    '                <span className="receiving-assignee-icon"><Users size={17} /></span>\n' +
+    '                <span><small>RECEIVING STAFF</small><strong>{user.name}</strong><em>{user.role} ┬╖ actions are recorded under this staff member</em></span>\n' +
+    '                <label className="receiving-field receiving-staff-control"><span>Assigned receiving staff</span><select aria-label="Receiving staff" value={user.id} disabled={busy} onChange={(event) => void selectReceivingStaff(event.target.value)}>{s.users.filter((staff) => staff.active).map((staff) => <option key={staff.id} value={staff.id}>{staff.name} ┬╖ {staff.role}</option>)}</select></label>\n' +
+    '              </div>\n' +
+    '              <div className="receiving-business-rules" role="note">\n' +
+    '                <strong>Receiving controls</strong>\n' +
+    '                <span>Warehouse is required. Supplier and document reference can be added later, but every item must pass quantity, batch, and expiry checks before stock is posted.</span>\n' +
+    '              </div>\n' +
+    '              <div className="receiving-start-footer">\n' +
+    '                <p>Start a controlled receiving session to scan or add products manually. Stock remains unavailable for allocation until putaway.</p>\n' +
+    '                <button type="button" className="primary-button receiving-start-button" disabled={!reconcileWarehouse} aria-label="Start receiving shipment" onClick={() => { setReceivingStarted(true); setReceivingMode("scan"); setReconcileError(""); }}><ClipboardCheck size={16} /> Start receiving <ArrowRight size={15} /></button>\n' +
+    '              </div>\n' +
+    '            </section>\n' +
+    '\n' +
+    '            <Panel title="Recent receipts" description="Latest shipments received into the selected warehouse">\n' +
+    '              {(() => {\n' +
+    '                const recentReceipts = s.receipts.filter((receipt) => !reconcileWarehouse || recordWarehouse(s, receipt) === reconcileWarehouse).slice(0, 4);\n' +
+    '                return recentReceipts.length ? <div className="receiving-history">{recentReceipts.map((receipt) => <div className="receiving-history-row" key={receipt.id}><span className="receiving-history-icon"><ClipboardList size={15} /></span><span><strong>{receipt.grn || receipt.id}</strong><small>{s.products.find((product) => product.id === receipt.product)?.name || receipt.product} ┬╖ {receipt.received} received</small></span><Badge>{receipt.status}</Badge></div>)}</div> : <p className="receiving-history-empty">No receipts recorded here yet. Start a shipment to create the first receipt.</p>;\n' +
+    '              })()}\n' +
+    '            </Panel>\n' +
+    '          </>\n' +
+    '        )}\n' +
+    '\n' +
+    '        {(receivingStarted || reconcilePending.length > 0 || Boolean(reconcileBarcode)) && (\n' +
+    '          <>\n' +
+    '            <section className="receiving-session-bar">\n' +
+    '              <div className="receiving-session-main"><span className="receiving-receipt-icon"><ClipboardList size={19} /></span><div><span className="receiving-overline">RECEIVING SESSION</span><strong>{reconcilePurchaseOrder || reconcileReference.trim() || "Unreferenced shipment"}</strong><small>{s.warehouses.find((warehouse) => warehouse.id === reconcileWarehouse)?.name || "Choose a warehouse"}{reconcileSupplier ? ` ┬╖ ${s.suppliers.find((supplier) => supplier.id === reconcileSupplier)?.name || reconcileSupplier}` : " ┬╖ Supplier not selected"}{reconcilePurchaseOrder ? " ┬╖ matched purchase order" : ""}</small></div></div>\n' +
+    '              <div className="receiving-session-meta"><div className="receiving-flow-steps compact" aria-label="Receiving steps"><span className="done"><b>1</b><small>Setup</small></span><i /><span className="active"><b>2</b><small>Add items</small></span><i /><span><b>3</b><small>Confirm</small></span></div><span><Users size={14} /> {user.name} ┬╖ {user.role}</span><button type="button" className="secondary-button" disabled={Boolean(reconcilePending.length)} onClick={() => { setReceivingStarted(false); setReconcileBarcode(""); }}>Edit shipment details</button></div>\n' +
+    '            </section>\n' +
+    '\n' +
+    '            {draftNotice && <p className="receiving-default-banner">{draftNotice}</p>}\n' +
+    '            {defaultDateCount > 0 && <p className="receiving-default-banner">{defaultDateCount} item{defaultDateCount === 1 ? " uses" : "s use"} suggested dates. Review them before confirming.</p>}\n' +
+    '            <div className="receiving-workspace-grid">\n' +
+    '              <Panel title="Add items to shipment" description="Scan a barcode or find a product. Repeated scans become separate receipt lines that you can review before posting." className="receiving-capture-panel">\n' +
+    '                <div className="receiving-mode-switch" role="tablist" aria-label="Add items method"><button type="button" className={receivingMode === "scan" ? "active" : ""} onClick={() => setReceivingMode("scan")} role="tab" aria-selected={receivingMode === "scan"}><Search size={15} /> Scan barcode</button><button type="button" className={receivingMode === "manual" ? "active" : ""} onClick={() => setReceivingMode("manual")} role="tab" aria-selected={receivingMode === "manual"}><Package size={15} /> Find product</button><button type="button" className="receiving-mute" aria-label={soundMuted ? "Enable scan sounds" : "Mute scan sounds"} title={soundMuted ? "Enable scan sounds" : "Mute scan sounds"} onClick={() => setSoundMuted(!soundMuted)}>{soundMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}</button></div>\n' +
+    '                {receivingMode === "scan" ? (\n' +
+    '                  <div className="receiving-scan-workspace">\n' +
+    '                    <label className="receiving-scan-target"><span className="receiving-scan-symbol"><Search size={19} /></span><span><strong>Scan product barcode</strong><small>Point the scanner at a barcode. The item appears below.</small></span><input aria-label="Barcode s'... 13250 more characters
+  
+      at TestContext.<anonymous> (file:///C:/Users/U10050/Desktop/Priyant/WMS/WORKFLOW_WMS/WMS/tests/wms.test.mjs:1447:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'else if (active === "Receiving")\n    content = (\n      <div className="receiving-page">\n        <section className="receiving-summary-strip" aria-label="Receiving summary">\n          <div><span>Open receipts</span><strong>{scopedReceipts.length}</strong><small>Recorded in the selected scope</small></div>\n          <div><span>Awaiting putaway</span><strong>{awaitingPutaway.reduce((sum, lot) => sum + lot.qty, 0)}</strong><small>Units still at receiving</small></div>\n          <div><span>Exceptions</span><strong>{scopedReceipts.filter((receipt) => receipt.received < receipt.expected || receipt.status === "Quality hold" || receipt.damaged > 0).length}</strong><small>Review before closing receipt</small></div>\n        </section>\n        {!receivingStarted && !reconcilePending.length && !reconcileBarcode && (\n          <>\n            <section className="receiving-start-card">\n              <div className="receiving-start-heading">\n                <div><span className="receiving-overline">NEW RECEIPT</span><h3>Shipment details</h3><p>Choose where the stock is arriving and identify the delivery.</p></div>\n                <div className="receiving-start-side"><span className="receiving-receipt-icon"><ClipboardCheck size={20} /></span><div className="receiving-flow-steps" aria-label="Receiving steps"><span className="active"><b>1</b><small>Setup</small></span><i /><span><b>2</b><small>Add items</small></span><i /><span><b>3</b><small>Confirm</small></span></div></div>\n              </div>\n              <div className="receiving-session-fields">\n                <label className="receiving-field"><span>Receiving warehouse <b>*</b></span><select aria-label="Receiving warehouse" value={reconcileWarehouse} onChange={(event) => setReconcileWarehouse(event.target.value)}><option value="">Select warehouse</option>{s.warehouses.map((warehouse) => <option key={warehouse.id} value={warehouse.id}>{warehouse.name}</option>)}</select><small>Stock is first recorded in this warehouseΓÇÖs receiving area.</small></label>\n                <label className="receiving-field"><span>Supplier <em>(optional)</em></span><select aria-label="Receiving supplier" value={reconcileSupplier} onChange={(event) => setReconcileSupplier(event.target.value)}><option value="">Select supplier</option>{s.suppliers.map((supplier) => <option key={supplier.id} value={supplier.id}>{supplier.name} ┬╖ {supplier.id}</option>)}</select><small>Choose a supplier when the delivery can be matched to a vendor.</small></label>\n                <label className="receiving-field"><span>Match purchase order <em>(optional)</em></span><select aria-label="Match purchase order" value={reconcilePurchaseOrder} onChange={(event) => { const id = event.target.value; const purchaseOrder = s.purchaseOrders.find((item) => item.id === id); setReconcilePurchaseOrder(id); setReconcilePoChecked([]); if (purchaseOrder) { setReconcileSupplier(purchaseOrder.supplier); if (purchaseOrder.warehouse) setReconcileWarehouse(purchaseOrder.warehouse); if (purchaseOrder.invoiceReference) setReconcileReference(purchaseOrder.invoiceReference); } }}><option value="">No purchase order match</option>{s.purchaseOrders.filter((purchaseOrder) => ["Sent", "Partially received"].includes(purchaseOrder.status || "")).map((purchaseOrder) => { const poLines = purchaseOrder.lines?.length ? purchaseOrder.lines : [{ product: purchaseOrder.product, qty: purchaseOrder.qty, receivedQty: purchaseOrder.receivedQty || 0 }]; const remaining = poLines.reduce((sum, line) => sum + line.qty - (line.receivedQty || 0), 0); return <option key={purchaseOrder.id} value={purchaseOrder.id}>{purchaseOrder.id} ┬╖ {poLines.length} item{poLines.length === 1 ? "" : "s"} ┬╖ {remaining} remaining</option>; })}</select><small>Matched lines are checked against the vendor, SKU, warehouse, and remaining quantity.</small></label>\n                <label className="receiving-field"><span>Invoice / delivery note <em>(optional)</em></span><input aria-label="Invoice or delivery note reference" value={reconcileReference} onChange={(event) => setReconcileReference(event.target.value)} placeholder="Example: INV-2026-0148" maxLength={100} /><small>Used to trace this receipt in the stock ledger.</small></label>\n              </div>\n              <div className="receiving-assignee">\n                <span className="receiving-assignee-icon"><Users size={17} /></span>\n                <span><small>RECEIVING STAFF</small><strong>{user.name}</strong><em>{user.role} ┬╖ actions are recorded under this staff member</em></span>\n                <label className="receiving-field receiving-staff-control"><span>Assigned receiving staff</span><select aria-label="Receiving staff" value={user.id} disabled={busy} onChange={(event) => void selectReceivingStaff(event.target.value)}>{s.users.filter((staff) => staff.active).map((staff) => <option key={staff.id} value={staff.id}>{staff.name} ┬╖ {staff.role}</option>)}</select></label>\n              </div>\n              <div className="receiving-business-rules" role="note">\n                <strong>Receiving controls</strong>\n                <span>Warehouse is required. Supplier and document reference can be added later, but every item must pass quantity, batch, and expiry checks before stock is posted.</span>\n              </div>\n              <div className="receiving-start-footer">\n                <p>Start a controlled receiving session to scan or add products manually. Stock remains unavailable for allocation until putaway.</p>\n                <button type="button" className="primary-button receiving-start-button" disabled={!reconcileWarehouse} aria-label="Start receiving shipment" onClick={() => { setReceivingStarted(true); setReceivingMode("scan"); setReconcileError(""); }}><ClipboardCheck size={16} /> Start receiving <ArrowRight size={15} /></button>\n              </div>\n            </section>\n\n            <Panel title="Recent receipts" description="Latest shipments received into the selected warehouse">\n              {(() => {\n                const recentReceipts = s.receipts.filter((receipt) => !reconcileWarehouse || recordWarehouse(s, receipt) === reconcileWarehouse).slice(0, 4);\n                return recentReceipts.length ? <div className="receiving-history">{recentReceipts.map((receipt) => <div className="receiving-history-row" key={receipt.id}><span className="receiving-history-icon"><ClipboardList size={15} /></span><span><strong>{receipt.grn || receipt.id}</strong><small>{s.products.find((product) => product.id === receipt.product)?.name || receipt.product} ┬╖ {receipt.received} received</small></span><Badge>{receipt.status}</Badge></div>)}</div> : <p className="receiving-history-empty">No receipts recorded here yet. Start a shipment to create the first receipt.</p>;\n              })()}\n            </Panel>\n          </>\n        )}\n\n        {(receivingStarted || reconcilePending.length > 0 || Boolean(reconcileBarcode)) && (\n          <>\n            <section className="receiving-session-bar">\n              <div className="receiving-session-main"><span className="receiving-receipt-icon"><ClipboardList size={19} /></span><div><span className="receiving-overline">RECEIVING SESSION</span><strong>{reconcilePurchaseOrder || reconcileReference.trim() || "Unreferenced shipment"}</strong><small>{s.warehouses.find((warehouse) => warehouse.id === reconcileWarehouse)?.name || "Choose a warehouse"}{reconcileSupplier ? ` ┬╖ ${s.suppliers.find((supplier) => supplier.id === reconcileSupplier)?.name || reconcileSupplier}` : " ┬╖ Supplier not selected"}{reconcilePurchaseOrder ? " ┬╖ matched purchase order" : ""}</small></div></div>\n              <div className="receiving-session-meta"><div className="receiving-flow-steps compact" aria-label="Receiving steps"><span className="done"><b>1</b><small>Setup</small></span><i /><span className="active"><b>2</b><small>Add items</small></span><i /><span><b>3</b><small>Confirm</small></span></div><span><Users size={14} /> {user.name} ┬╖ {user.role}</span><button type="button" className="secondary-button" disabled={Boolean(reconcilePending.length)} onClick={() => { setReceivingStarted(false); setReconcileBarcode(""); }}>Edit shipment details</button></div>\n            </section>\n\n            {draftNotice && <p className="receiving-default-banner">{draftNotice}</p>}\n            {defaultDateCount > 0 && <p className="receiving-default-banner">{defaultDateCount} item{defaultDateCount === 1 ? " uses" : "s use"} suggested dates. Review them before confirming.</p>}\n            <div className="receiving-workspace-grid">\n              <Panel title="Add items to shipment" description="Scan a barcode or find a product. Repeated scans become separate receipt lines that you can review before posting." className="receiving-capture-panel">\n                <div className="receiving-mode-switch" role="tablist" aria-label="Add items method"><button type="button" className={receivingMode === "scan" ? "active" : ""} onClick={() => setReceivingMode("scan")} role="tab" aria-selected={receivingMode === "scan"}><Search size={15} /> Scan barcode</button><button type="button" className={receivingMode === "manual" ? "active" : ""} onClick={() => setReceivingMode("manual")} role="tab" aria-selected={receivingMode === "manual"}><Package size={15} /> Find product</button><button type="button" className="receiving-mute" aria-label={soundMuted ? "Enable scan sounds" : "Mute scan sounds"} title={soundMuted ? "Enable scan sounds" : "Mute scan sounds"} onClick={() => setSoundMuted(!soundMuted)}>{soundMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}</button></div>\n                {receivingMode === "scan" ? (\n                  <div className="receiving-scan-workspace">\n                    <label className="receiving-scan-target"><span className="receiving-scan-symbol"><Search size={19} /></span><span><strong>Scan product barcode</strong><small>Point the scanner at a barcode. The item appears below.</small></span><input aria-label="Barcode s'... 13250 more characters,
+    expected: /Pending received/,
+    operator: 'match',
+    diff: 'simple'
+  }
